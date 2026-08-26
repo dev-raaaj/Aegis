@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AEGIS — SATSAFE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            <span>AEGIS</span>
+        </div>
+
+        <div class="mission-title">
+            SATSAFE · MULTIPLAYER ORBITAL SIMULATION
+        </div>
+
+        <div class="connection">
+            ALL SYSTEMS
+            <span class="online-dot"></span>
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-container">
+
+        <!-- ========== ORBITAL VIEW ========== -->
+
+        <section class="orbital-area">
+
+            <div class="section-heading">
+                LIVE ORBITAL ENVIRONMENT
+            </div>
+
+
+            <div class="space" id="space">
+
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+
+                <div class="earth">
+                    🌍
+                </div>
+
+
+                <!-- CONJUNCTION MARKER -->
+
+                <div
+                    class="conjunction-marker"
+                    id="conjunctionMarker">
+
+                    ⚠️
+
+                </div>
+
+
+                <!-- GIX -->
+
+                <button
+                    class="satellite gix"
+                    id="gixSatellite"
+                    onclick="selectSatellite('GIX-01')">
+
+                    🛰️
+                    <span>GIX-01</span>
+
+                </button>
+
+
+                <!-- NOVA -->
+
+                <button
+                    class="satellite nova"
+                    id="novaSatellite"
+                    onclick="selectSatellite('NOVA-07')">
+
+                    🛰️
+                    <span>NOVA-07</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- LEGEND -->
+
+            <div class="legend">
+
+                <span>
+                    <i class="blue"></i>
+                    GIX-01
+                </span>
+
+                <span>
+                    <i class="purple"></i>
+                    NOVA-07
+                </span>
+
+                <span>
+                    <i class="red"></i>
+                    Conjunction
+                </span>
+
+            </div>
+
+
+            <!-- SIMULATION BUTTON -->
+
+            <button
+                class="conjunction-button"
+                id="conjunctionButton"
+                onclick="simulateConjunction()">
+
+                ⚠ SIMULATE CONJUNCTION
+
+            </button>
+
+        </section>
+
+
+        <!-- ========== RIGHT PANEL ========== -->
+
+        <aside class="control-panel">
+
+
+            <!-- FLEET -->
+
+            <div class="panel-label">
+                SATELLITE FLEET
+            </div>
+
+
+            <div class="fleet">
+
+                <button
+                    class="fleet-card"
+                    id="gixFleet"
+                    onclick="selectSatellite('GIX-01')">
+
+                    <span class="fleet-icon">
+                        🛰️
+                    </span>
+
+                    <span class="fleet-info">
+
+                        <strong>
+                            GIX-01
+                        </strong>
+
+                        <small>
+                            GIX MISSION SERVER
+                        </small>
+
+                    </span>
+
+                    <span class="fleet-online">
+                        ●
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="fleet-card"
+                    id="novaFleet"
+                    onclick="selectSatellite('NOVA-07')">
+
+                    <span class="fleet-icon">
+                        🛰️
+                    </span>
+
+                    <span class="fleet-info">
+
+                        <strong>
+                            NOVA-07
+                        </strong>
+
+                        <small>
+                            NOVA MISSION SERVER
+                        </small>
+
+                    </span>
+
+                    <span class="fleet-online">
+                        ●
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- SELECTED SATELLITE -->
+
+            <div class="selected-section">
+
+                <div class="panel-label">
+                    SELECTED SATELLITE
+                </div>
+
+                <h1 id="satelliteName">
+                    NO SATELLITE
+                </h1>
+
+                <span class="active-badge">
+                    ● ACTIVE
+                </span>
+
+            </div>
+
+
+            <!-- TELEMETRY -->
+
+            <div class="telemetry">
+
+                <div>
+                    <span>ALTITUDE</span>
+                    <strong id="altitude">---</strong>
+                </div>
+
+                <div>
+                    <span>VELOCITY</span>
+                    <strong id="velocity">---</strong>
+                </div>
+
+                <div>
+                    <span>FUEL</span>
+                    <strong id="fuel">---</strong>
+                </div>
+
+                <div>
+                    <span>BATTERY</span>
+                    <strong id="battery">---</strong>
+                </div>
+
+            </div>
+
+
+            <!-- MANEUVER -->
+
+            <button
+                class="maneuver-button"
+                id="maneuverButton"
+                onclick="openManeuver()"
+                disabled>
+
+                MANEUVER SATELLITE
+
+            </button>
+
+
+            <div
+                class="maneuver-panel"
+                id="maneuverPanel">
+
+                <div class="panel-label">
+                    ORBITAL MANEUVER
+                </div>
+
+                <p>
+                    Adjust the simulated trajectory.
+                </p>
+
+                <input
+                    type="range"
+                    id="orbitSlider"
+                    min="-60"
+                    max="60"
+                    value="0">
+
+                <div class="slider-row">
+
+                    <span>
+                        TRAJECTORY ADJUSTMENT
+                    </span>
+
+                    <strong id="orbitValue">
+                        0
+                    </strong>
+
+                </div>
+
+                <button
+                    class="apply-button"
+                    onclick="applyManeuver()">
+
+                    APPLY MANEUVER
+
+                </button>
+
+            </div>
+
+
+            <!-- RISK -->
+
+            <div class="risk-section">
+
+                <div class="panel-label">
+                    CONJUNCTION MONITOR
+                </div>
+
+                <div
+                    id="riskStatus"
+                    class="risk-status safe">
+
+                    🟢 NO CONJUNCTION
+
+                </div>
+
+                <p id="riskDetails">
+
+                    Orbital environment currently stable.
+
+                </p>
+
+
+                <div class="risk-grid">
+
+                    <div>
+
+                        <span>
+                            MISS DISTANCE
+                        </span>
+
+                        <strong id="missDistance">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TIME TO TCA
+                        </span>
+
+                        <strong id="tca">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GEMINI -->
+
+            <button
+                class="gemini-button"
+                id="geminiButton"
+                onclick="askGemini()"
+                disabled>
+
+                ✨ ASK GEMINI
+
+            </button>
+
+
+        </aside>
+
+    </main>
+
+
+    <!-- ================= BOTTOM BAR ================= -->
+
+    <footer class="bottom-bar">
+
+        <div class="clock-label">
+            SIMULATION TIME
+        </div>
+
+        <button onclick="changeTime(-1)">
+            ◀
+        </button>
+
+        <div class="time-track">
+
+            <div
+                class="time-progress"
+                id="timeProgress">
+            </div>
+
+        </div>
+
+        <button onclick="changeTime(1)">
+            ▶
+        </button>
+
+        <span id="timeDisplay">
+            T + 00:00:00
+        </span>
+
+        <button
+            class="replay"
+            onclick="replayScenario()">
+
+            ↻ REPLAY
+
+        </button>
+
+    </footer>
+
+
+    <!-- ================= AI MODAL ================= -->
+
+    <div
+        class="modal"
+        id="aiModal">
+
+        <div class="modal-box">
+
+            <button
+                class="close"
+                onclick="closeGemini()">
+
+                ×
+
+            </button>
+
+            <div class="ai-title">
+                ✨ SATSAFE AI
+            </div>
+
+            <h2>
+                Conjunction Analysis
+            </h2>
+
+            <div
+                class="ai-response"
+                id="aiResponse">
+
+            </div>
+
+            <div class="ai-recommendation">
+
+                <span>
+                    RECOMMENDED ACTION
+                </span>
+
+                <strong>
+                    Evaluate controlled orbital maneuver for GIX-01.
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SERVER PANEL ================= -->
+
+    <div
+        class="server-overlay"
+        id="serverOverlay">
+
+        <div class="server-box">
+
+            <div class="server-title">
+                SOVEREIGN SERVER COORDINATION
+            </div>
+
+
+            <div class="server-flow">
+
+                <div class="server-node">
+                    <strong>
+                        GIX-01
+                    </strong>
+
+                    <small>
+                        GIX SERVER
+                    </small>
+                </div>
+
+
+                <div class="data-arrow">
+                    →
+                </div>
+
+
+                <div class="server-node satsafe">
+
+                    <strong>
+                        SATSAFE
+                    </strong>
+
+                    <small>
+                        AI RISK ENGINE
+                    </small>
+
+                </div>
+
+
+                <div class="data-arrow">
+                    →
+                </div>
+
+
+                <div class="server-node">
+
+                    <strong>
+                        NOVA-07
+                    </strong>
+
+                    <small>
+                        NOVA SERVER
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="server-message"
+                id="serverMessage">
+
+                Conjunction information being coordinated...
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
